@@ -1,4 +1,6 @@
-Poweshell Commands
+Poweshell Commands:
+
+### Deployment Image Servicing and Management tool 
 
 🔹 Check System Health: `dism.exe /online /cleanup-image /scanhealth` #Scans your system for corruption but doesn’t fix anything.  
 
