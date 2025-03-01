@@ -1,4 +1,7 @@
 ### Deploy FastAPI on AWS 
+
+Link to deployment Video:  https://www.youtube.com/watch?v=SgSnz7kW-Ko
+
 ```
 create main.py 
 create venv name(env)
@@ -63,7 +66,13 @@ ubuntu@ip-172-31-90-199:~/Instagram_clone_FastAPI$ source env/bin/activate
 (env) ubuntu@ip-172-31-90-199:~/Instagram_clone_FastAPI$ python3 -m uvicorn main:app
 ```
 
+After doing all this steps. 
+Take Ipv4 public address and paste it in  
 
+Successfully deployed the FastAPI on EC2
+-------------------------------------------------------------
+
+Details info of above steps with errors for future references. 
 #### Move Your .pem Key to a Secure Location
 Move your key to your user directory (optional but recommended).  
 ![image](https://github.com/user-attachments/assets/7baa659e-a0d3-47cc-aed8-178b4b72add3)  
