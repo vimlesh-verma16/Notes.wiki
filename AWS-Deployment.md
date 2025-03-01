@@ -23,6 +23,44 @@ Click on connect -> select ssh client
 ![image](https://github.com/user-attachments/assets/3e944b22-629a-4d09-b91c-9e80d7589c21)  
 
 ✅ Steps to Connect to AWS EC2 Using PowerShell on Windows 10  
+
+```
+C:\WINDOWS\system32> Move-Item -Path "C:\Users\YourName\Downloads\fastapi_key.pem" -Destination "C:\Users\YourName\.ssh\"
+PS C:\WINDOWS\system32> icacls C:\Users\Vimlesh\.ssh\fastapi_key.pem /inheritance:r
+processed file: C:\Users\Vimlesh\.ssh\fastapi_key.pem
+Successfully processed 1 files; Failed processing 0 files
+PS C:\WINDOWS\system32> $env:UserName
+Vimlesh
+PS C:\WINDOWS\system32> icacls C:\Users\Vimlesh\.ssh\fastapi_key.pem /grant:r "Vimlesh:R"
+processed file: C:\Users\Vimlesh\.ssh\fastapi_key.pem
+Successfully processed 1 files; Failed processing 0 files
+PS C:\WINDOWS\system32> ssh -i C:\Users\Vimlesh\.ssh\fastapi_key.pem ubuntu@ec2-52-90-78-51.compute-1.amazonaws.com
+>>Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-1021-aws x86_64)
+ubuntu@ip-172-31-90-199:~$ sudo apt-get update
+ubuntu@ip-172-31-90-199:~$ sudo apt install -y python3 nginx
+ubuntu@ip-172-31-90-199:~$ sudo vim /etc/nginx/sites-enabled/fastapi_nginx
+server {
+        listen 80;
+        server_name 52.90.78.51;
+        location / {
+                  proxy_pass http://127.0.0.1:8000;
+
+                   }
+ }
+ubuntu@ip-172-31-90-199:~$ sudo nano /etc/nginx/sites-enabled/fastapi_nginx 
+ubuntu@ip-172-31-90-199:~$ sudo service nginx restart
+ubuntu@ip-172-31-90-199:~$ git clone https://github.com/vimlesh-verma16/Instagram_clone_FastAPI.git
+ubuntu@ip-172-31-90-199:~$ cd Instagram_clone_FastAPI
+ubuntu@ip-172-31-90-199:~/Instagram_clone_FastAPI$ ls
+Notes  README.md  __pycache__  db  main.py  requirement.txt
+ubuntu@ip-172-31-90-199:~/Instagram_clone_FastAPI$ sudo apt install python3.12-venv -y
+ubuntu@ip-172-31-90-199:~/Instagram_clone_FastAPI$ python3 -m venv env
+ubuntu@ip-172-31-90-199:~/Instagram_clone_FastAPI$ source env/bin/activate
+(env) ubuntu@ip-172-31-90-199:~/Instagram_clone_FastAPI$ pip install -r requirements.txt
+(env) ubuntu@ip-172-31-90-199:~/Instagram_clone_FastAPI$ python3 -m uvicorn main:app
+```
+
+
 #### Move Your .pem Key to a Secure Location
 Move your key to your user directory (optional but recommended).  
 ![image](https://github.com/user-attachments/assets/7baa659e-a0d3-47cc-aed8-178b4b72add3)  
