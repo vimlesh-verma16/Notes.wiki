@@ -1,5 +1,5 @@
 ### Deploy FastAPI on AWS 
-```bash
+```
 create main.py 
 create venv name(env)
 pip install -r requirement.txt
