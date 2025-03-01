@@ -36,6 +36,35 @@ Replace Public-DNS with your actual AWS instance address.
 
 ![image](https://github.com/user-attachments/assets/4ab3e6b0-1b3e-44e4-99fa-d380e2dd1d6f)
 
+Now verify with the ip address  
+![image](https://github.com/user-attachments/assets/5310c8ba-fcd5-4a41-9625-4f8e58c66296)
+
+
+Now you can start using power shell with commands given 
+
+ubuntu@ip-172-31-90-199:~$ sudo apt-get update
+
+```
+server {
+        listen 80;
+        server_name 52.90.78.51;
+        location / {
+                  proxy_pass http://127.0.0.1:8000;
+
+                   }
+ }
+```
+
+#### Clone code from Github to EC2 server in nginx
+
+![image](https://github.com/user-attachments/assets/ee7fd952-c765-4f41-9af7-847229f6363b)
+  
+ 
+
+
+ 
+
+
 
 
 
