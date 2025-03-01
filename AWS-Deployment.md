@@ -19,6 +19,25 @@ Security Groups
 
 Launch instance 
 
-Click on connect -> select ssh client
+Click on connect -> select ssh client  
+![image](https://github.com/user-attachments/assets/3e944b22-629a-4d09-b91c-9e80d7589c21)  
+
+✅ Steps to Connect to AWS EC2 Using PowerShell on Windows 10  
+#### Move Your .pem Key to a Secure Location
+Move your key to your user directory (optional but recommended).  
+![image](https://github.com/user-attachments/assets/7baa659e-a0d3-47cc-aed8-178b4b72add3)  
+ 
+#### Set Correct File Permissions for the Key
+Windows doesn’t support chmod 400, but you can restrict access using:  
+![image](https://github.com/user-attachments/assets/19af2f3c-b026-4bc3-a56c-43a917edd71b)  
+
+#### Connect to the EC2 Instance
+Replace Public-DNS with your actual AWS instance address. 
+
+![image](https://github.com/user-attachments/assets/4ab3e6b0-1b3e-44e4-99fa-d380e2dd1d6f)
+
+
+
+
  
 
