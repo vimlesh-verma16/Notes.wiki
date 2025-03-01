@@ -66,10 +66,11 @@ ubuntu@ip-172-31-90-199:~/Instagram_clone_FastAPI$ source env/bin/activate
 (env) ubuntu@ip-172-31-90-199:~/Instagram_clone_FastAPI$ python3 -m uvicorn main:app
 ```
 
-After doing all this steps. 
-Take Ipv4 public address and paste it in  
+After doing all this steps.  
+Now, open http://54.21.32.23 (your EC2 Public IPv4) in a browser.  
+❌ DO NOT use https://, as Nginx is listening on port 80 (HTTP).  
 
-Successfully deployed the FastAPI on EC2
+Successfully deployed the FastAPI on EC2 !!!!!
 -------------------------------------------------------------
 
 Details info of above steps with errors for future references. 
