@@ -1,0 +1,6 @@
+Poweshell Commands
+
+🔹 Check System Health: `dism.exe /online /cleanup-image /scanhealth` #Scans your system for corruption but doesn’t fix anything.
+
+
+🔹 Clean Up System Files: `dism.exe /online /cleanup-image /startcomponentcleanup` Removes old Windows update files and reduces disk usage.
