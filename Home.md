@@ -1,1 +1,3 @@
 This is the home page of wiki, which contains all the info and the data about code and ahow to setup things
+
+this is my first push...
