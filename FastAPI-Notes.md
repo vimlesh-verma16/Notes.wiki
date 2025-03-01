@@ -145,7 +145,7 @@ password -> vim
 
 ----------------------------------------------
 
-### Testing 
+### Pytest-Testing 
 ```
 pytest #for running tests    
 pytest -s #for printing print statments in python  
