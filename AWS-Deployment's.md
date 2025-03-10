@@ -1,4 +1,4 @@
-### Deploy FastAPI on AWS 
+# Deploy FastAPI on AWS with nginx
 
 Link to deployment Video:  https://www.youtube.com/watch?v=SgSnz7kW-Ko
 
