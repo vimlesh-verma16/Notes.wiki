@@ -1,4 +1,4 @@
-### Deploy FastAPI on AWS 
+# Deploy FastAPI on AWS with nginx
 
 Link to deployment Video:  https://www.youtube.com/watch?v=SgSnz7kW-Ko
 
@@ -71,6 +71,7 @@ Now, open http://54.21.32.23 (your EC2 Public IPv4) in a browser.
 ❌ DO NOT use https://, as Nginx is listening on port 80 (HTTP).  
 
 Successfully deployed the FastAPI on EC2 !!!!!
+
 -------------------------------------------------------------
 
 Details info of above steps with errors for future references. 
