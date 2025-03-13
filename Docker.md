@@ -157,6 +157,57 @@ Edit Inbound rules
 ![alt text](image-3.png)
 
 
+#### Docker Network's
+```
+ubuntu@ip-172-31-22-77:~$ docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+cbd041c62e97   bridge    bridge    local
+4ec915716107   host      host      local
+9cdbc1cda4d8   none      null      local
+ubuntu@ip-172-31-22-77:~$ docker network create mynetwork -d bridge 
+4c149fbdf07da40d4b206831437ded4a446aa399f9272807451bb6cb947d3da0
+ubuntu@ip-172-31-22-77:~$ docker network ls
+NETWORK ID     NAME        DRIVER    SCOPE
+cbd041c62e97   bridge      bridge    local
+4ec915716107   host        host      local
+4c149fbdf07d   mynetwork   bridge    local
+9cdbc1cda4d8   none        null      local
+
+ubuntu@ip-172-31-22-77:~$ cd projects/
+ubuntu@ip-172-31-22-77:~/projects$ cd two-tier-flask-app/
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ ls
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker build -t two-tier-backend .
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker images
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker run -d -p 5000:5000 -e MYSQL_HOST=mysql -e MYSQL_USER=root -e MYSQL_PASSWORD=root -e MYSQL_DB=devops two-ti
+er-backend:latest
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker ps
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker ps -a
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker logs 9249b9f7260a
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker network create -d bridge two-tier
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker network ls
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker run -d --name mysql --network two-tier -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=devops mysql
+c09f425d70008ffd9103cb7e801f4b91f8bbfbd206b549c70d3d227d69eea682
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker run -d -p 5000:5000 --network two-tier -e MYSQL_HOST=mysql -e MYSQL_USER=root -e MYSQL_PASSWORD=root -e MYS
+QL_DB=devops two-tier-backend:latest
+5ab2f42a2d831caad5a47ea7ea4cc6d1b4d7e8142c2f26758933947d3e2b4c19
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker ps
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker network inspect two tier
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker ps
+CONTAINER ID   IMAGE                     COMMAND                  CREATED          STATUS          PORTS                                       NAMES
+5ab2f42a2d83   two-tier-backend:latest   "python app.py"          27 minutes ago   Up 26 minutes   0.0.0.0:5000->5000/tcp, :::5000->5000/tcp   keen_goldberg
+c09f425d7000   mysql                     "docker-entrypoint.s…"   28 minutes ago   Up 28 minutes   3306/tcp, 33060/tcp                         mysql
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker exec -it c09f425d7000 bash
+```
+
+After all this edit inbound rules add custom TCP with 5000 
+do like this remove 's and with public ip:5000
+http://34.235.89.124:5000/
+
+
+
+
+
+
 Docker Commands :- 
 1. docker run -it <image_name>
 2. docker exec <container> <command>
