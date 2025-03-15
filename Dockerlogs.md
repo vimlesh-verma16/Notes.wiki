@@ -1,3 +1,7 @@
+## Docker Logs
+
+
+### Docker installation
 ```
 ubuntu@ip-172-31-22-77:~$ sudo systemctl status docker
 ● docker.service - Docker Application Container Engine
@@ -1153,4 +1157,722 @@ exit
 FIniSHED
 ```
 
-### Docker Volume
+### Docker Volume and Storage
+
+```
+ubuntu@ip-172-31-22-77:~$ docker volume ls
+DRIVER    VOLUME NAME
+local     1a1f7d666ce637dd938860b958274e6038bba8b8b4022cf0df1e8b57155426c9
+ubuntu@ip-172-31-22-77:~$ docker volume create mysql-data
+mysql-data
+ubuntu@ip-172-31-22-77:~$ docker inspect mysql-data
+[
+    {
+        "CreatedAt": "2025-03-15T13:11:48Z",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/mysql-data/_data",
+        "Name": "mysql-data",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+ubuntu@ip-172-31-22-77:~$ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+ubuntu@ip-172-31-22-77:~$ docker images
+REPOSITORY         TAG             IMAGE ID       CREATED         SIZE
+two-tier-backend   latest          482cfa3e3f79   2 days ago      391MB
+flask-app          latest          9292f720fa42   3 days ago      1.01GB
+java-app           latest          3315249a58c0   3 days ago      326MB
+mysql              latest          5568fddd4f66   7 weeks ago     797MB
+hello-world        latest          74cc54e27dc4   7 weeks ago     10.1kB
+python             3.9-slim        1a47c1aaa88f   3 months ago    126MB
+python             3.7             16d93ae3411b   20 months ago   994MB
+openjdk            17-jdk-alpine   264c9bdce361   3 years ago     326MB
+ubuntu@ip-172-31-22-77:~$ docker restart 5568fddd4f66
+Error response from daemon: No such container: 5568fddd4f66
+ubuntu@ip-172-31-22-77:~$ docker ps -a
+CONTAINER ID   IMAGE                     COMMAND                  CREATED      STATUS                  PORTS     NAMES
+5ab2f42a2d83   two-tier-backend:latest   "python app.py"          2 days ago   Exited (0) 2 days ago             keen_goldberg
+c09f425d7000   mysql                     "docker-entrypoint.s…"   2 days ago   Exited (0) 2 days ago             mysql
+9249b9f7260a   two-tier-backend:latest   "python app.py"          2 days ago   Exited (1) 2 days ago             strange_kapitsa
+f37607d23986   flask-app                 "python run.py"          3 days ago   Exited (0) 3 days ago             loving_yonath
+c9281c7c69c7   flask-app                 "python run.py"          3 days ago   Exited (0) 3 days ago             distracted_pasteur
+691eaf50d6eb   java-app                  "java Main"              3 days ago   Exited (0) 3 days ago             beautiful_dhawan
+55b3fea71706   hello-world               "/hello"                 3 days ago   Exited (0) 3 days ago             crazy_kilby
+ubuntu@ip-172-31-22-77:~$ docker restart 5ab2f42a2d83
+5ab2f42a2d83
+ubuntu@ip-172-31-22-77:~$ docker rm c09f425d7000
+c09f425d7000
+ubuntu@ip-172-31-22-77:~$ docker run -d --name mysql --network two-tier -v mysql-data -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=devops mysql
+fd9a669a534a762cb5914aec9512c60b61c588a7bde24d63dbf717209db811f3
+ubuntu@ip-172-31-22-77:~$ docker ps
+CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS                 NAMES
+fd9a669a534a   mysql     "docker-entrypoint.s…"   23 seconds ago   Up 22 seconds   3306/tcp, 33060/tcp   mysql
+ubuntu@ip-172-31-22-77:~$ docke rm fd9a669a534a
+Command 'docke' not found, did you mean:
+  command 'docker' from deb docker.io (24.0.7-0ubuntu4.1)
+  command 'docker' from deb podman-docker (4.9.3+ds1-1ubuntu0.2)
+Try: sudo apt install <deb name>
+ubuntu@ip-172-31-22-77:~$ docker rm fd9a669a534a
+Error response from daemon: cannot remove container "/mysql": container is running: stop the container before removing or force remove
+ubuntu@ip-172-31-22-77:~$ docker stop fd9a669a534a and rm fd9a669a534a
+fd9a669a534a
+fd9a669a534a
+Error response from daemon: No such container: and
+Error response from daemon: No such container: rm
+ubuntu@ip-172-31-22-77:~$ docker stop fd9a669a534a && rm fd9a669a534a
+fd9a669a534a
+rm: cannot remove 'fd9a669a534a': No such file or directory
+ubuntu@ip-172-31-22-77:~$ docker rm fd9a669a534a
+fd9a669a534a
+ubuntu@ip-172-31-22-77:~$ docker run -d --name mysql --network two-tier -v mysql-data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=devops mysql
+5068b42a8b4f650b8ec8350a8ec5ff316f3aa76303f1bee9aecd5d35300d4631
+ubuntu@ip-172-31-22-77:~$ docker ps
+CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS                 NAMES
+5068b42a8b4f   mysql     "docker-entrypoint.s…"   23 seconds ago   Up 22 seconds   3306/tcp, 33060/tcp   mysql
+ubuntu@ip-172-31-22-77:~$ docker logs two-tier-backend:latest
+Error response from daemon: No such container: two-tier-backend:latest
+ubuntu@ip-172-31-22-77:~$ docker stop 5068b42a8b4f and docker rm 5068b42a8b4f
+5068b42a8b4f
+5068b42a8b4f
+Error response from daemon: No such container: and
+Error response from daemon: No such container: docker
+Error response from daemon: No such container: rm
+ubuntu@ip-172-31-22-77:~$ docker stop 5068b42a8b4f && docker rm 5068b42a8b4f
+5068b42a8b4f
+5068b42a8b4f
+ubuntu@ip-172-31-22-77:~$ docker ps -a
+CONTAINER ID   IMAGE                     COMMAND           CREATED      STATUS                      PORTS     NAMES
+5ab2f42a2d83   two-tier-backend:latest   "python app.py"   2 days ago   Exited (1) 18 minutes ago             keen_goldberg
+9249b9f7260a   two-tier-backend:latest   "python app.py"   2 days ago   Exited (1) 2 days ago                 strange_kapitsa
+f37607d23986   flask-app                 "python run.py"   3 days ago   Exited (0) 3 days ago                 loving_yonath
+c9281c7c69c7   flask-app                 "python run.py"   3 days ago   Exited (0) 3 days ago                 distracted_pasteur
+691eaf50d6eb   java-app                  "java Main"       3 days ago   Exited (0) 3 days ago                 beautiful_dhawan
+55b3fea71706   hello-world               "/hello"          3 days ago   Exited (0) 3 days ago                 crazy_kilby
+ubuntu@ip-172-31-22-77:~$ docker volume ls
+DRIVER    VOLUME NAME
+local     1a1f7d666ce637dd938860b958274e6038bba8b8b4022cf0df1e8b57155426c9
+local     539253988e5525ec7944497b9aeb198247ab33483888e0129efdcfac2e2944c6
+local     cb17d134c08ecf8b885cf1590d88453a4550632f240fce4384eca4ea0dfc3c23
+local     mysql-data
+ubuntu@ip-172-31-22-77:~$ docker volume mysql-data
+
+Usage:  docker volume COMMAND
+
+Manage volumes
+
+Commands:
+  create      Create a volume
+  inspect     Display detailed information on one or more volumes
+  ls          List volumes
+  prune       Remove unused local volumes
+  rm          Remove one or more volumes
+  update      Update a volume (cluster volumes only)
+
+Run 'docker volume COMMAND --help' for more information on a command.
+ubuntu@ip-172-31-22-77:~$ docker volume ls mysql-data
+"docker volume ls" accepts no arguments.
+See 'docker volume ls --help'.
+
+Usage:  docker volume ls [OPTIONS]
+
+List volumes
+ubuntu@ip-172-31-22-77:~$ docker volume lnspect mysql-data
+
+Usage:  docker volume COMMAND
+
+Manage volumes
+
+Commands:
+  create      Create a volume
+  inspect     Display detailed information on one or more volumes
+  ls          List volumes
+  prune       Remove unused local volumes
+  rm          Remove one or more volumes
+  update      Update a volume (cluster volumes only)
+
+Run 'docker volume COMMAND --help' for more information on a command.
+ubuntu@ip-172-31-22-77:~$ docker volume inspect mysql-data
+[
+    {
+        "CreatedAt": "2025-03-15T13:11:48Z",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/mysql-data/_data",
+        "Name": "mysql-data",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+ubuntu@ip-172-31-22-77:~$ sudo su
+root@ip-172-31-22-77:/home/ubuntu# cd /var/lib/docker/volumes/mysql-data/_data
+root@ip-172-31-22-77:/var/lib/docker/volumes/mysql-data/_data# ls
+'#ib_16384_0.dblwr'  '#innodb_temp'   binlog.000002   ca.pem            devops           mysql        mysql_upgrade_history   public_key.pem    sys
+'#ib_16384_1.dblwr'   auto.cnf        binlog.index    client-cert.pem   ib_buffer_pool   mysql.ibd    performance_schema      server-cert.pem   undo_001
+'#innodb_redo'        binlog.000001   ca-key.pem      client-key.pem    ibdata1          mysql.sock   private_key.pem         server-key.pem    undo_002
+root@ip-172-31-22-77:/var/lib/docker/volumes/mysql-data/_data# exit
+exit
+ubuntu@ip-172-31-22-77:~$
+```
+
+#### Docker Compose 
+
+```
+buntu@ip-172-31-22-77:~$ cd projects/
+ubuntu@ip-172-31-22-77:~/projects$ cd two-tier-flask-app/
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ ls
+Dockerfile             Jenkinsfile  README.md  docker-compose.yml  eks-manifests  message.sql       templates
+Dockerfile-multistage  Makefile     app.py     dummy.txt           k8s            requirements.txt
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ sudo apt-get install docker-compose-v2
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following NEW packages will be installed:
+  docker-compose-v2
+0 upgraded, 1 newly installed, 0 to remove and 98 not upgraded.
+Need to get 13.1 MB of archives.
+After this operation, 55.9 MB of additional disk space will be used.
+Get:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 docker-compose-v2 amd64 2.27.1+ds1-0ubuntu1~24.04.1 [13.1 MB]
+Fetched 13.1 MB in 0s (66.0 MB/s)
+Selecting previously unselected package docker-compose-v2.
+(Reading database ... 101575 files and directories currently installed.)
+Preparing to unpack .../docker-compose-v2_2.27.1+ds1-0ubuntu1~24.04.1_amd64.deb ...
+Unpacking docker-compose-v2 (2.27.1+ds1-0ubuntu1~24.04.1) ...
+Setting up docker-compose-v2 (2.27.1+ds1-0ubuntu1~24.04.1) ...
+Scanning processes...
+Scanning linux images...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker compose up
+WARN[0000] The "UID" variable is not set. Defaulting to a blank string.
+WARN[0000] The "GID" variable is not set. Defaulting to a blank string.
+WARN[0000] /home/ubuntu/projects/two-tier-flask-app/docker-compose.yml: `version` is obsolete
+[+] Running 19/23
+ ⠹ mysql [⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿] 137.9MB / 137.9MB Pulling                                                                                                                  20.2s
+   ✔ 20e4dcae4c69 Pull complete                                                                                                                                    8.4s
+   ✔ 1c56c3d4ce74 Pull complete                                                                                                                                    8.5s
+   ✔ e9f03a1c24ce Pull complete                                                                                                                                    8.6s
+   ✔ 68c3898c2015 Pull complete                                                                                                                                    9.0s
+   ✔ 6b95a940e7b6 Pull complete                                                                                                                                    9.1s
+   ✔ 90986bb8de6e Pull complete                                                                                                                                    9.2s
+   ✔ ae71319cb779 Pull complete                                                                                                                                   11.3s
+   ✔ ffc89e9dfd88 Pull complete                                                                                                                                   11.3s
+   ⠴ 43d05e938198 Extracting      [==================================================>]  56.29MB/56.29MB                                                          19.6s
+   ✔ 064b2d298fba Download complete                                                                                                                                2.8s
+   ✔ df9a4d85569b Download complete                                                                                                                                3.0s
+ ⠙ flask-app [⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿] 148.5MB / 148.9MB Pulling                                                                                                               20.2s
+   ✔ c29f5b76f736 Pull complete                                                                                                                                    5.0s
+   ✔ 9315c4821e72 Pull complete                                                                                                                                    5.4s
+   ✔ 7e8ac65e25aa Pull complete                                                                                                                                    7.0s
+   ✔ b26995e9f45f Pull complete                                                                                                                                    7.1s
+   ✔ f27e9cca196b Pull complete                                                                                                                                    7.2s
+   ✔ ebd02fc03a99 Pull complete                                                                                                                                   16.8s
+   ✔ 95127ac76e38 Pull complete                                                                                                                                   16.9s
+   ✔ cabf59ff0be5 Pull complete                                                                                                                                   17.8s
+   ✔ 39c09f910276 Pull complete                                                                                                                                   18.3s
+   ⠇ e6201429738d Extracting      [=================>                                 ]  2.556MB/7.332MB                                                          19.6s
+failed to register layer: write /usr/libexec/mysqlsh/mysql_config_editor: no space left on device
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ client_loop: send disconnect: Connection reset
+
+C:\Users\Vimlesh\.ssh>ssh -i "Docker_practice.pem" ubuntu@ec2-54-167-171-173.compute-1.amazonaws.com
+Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-1024-aws x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Sat Mar 15 15:52:41 UTC 2025
+
+  System load:  0.0               Processes:             113
+  Usage of /:   85.2% of 6.71GB   Users logged in:       1
+  Memory usage: 29%               IPv4 address for enX0: 172.31.22.77
+  Swap usage:   0%
+
+  => / is using 85.2% of 6.71GB
+
+ * Ubuntu Pro delivers the most comprehensive open source security and
+   compliance features.
+
+   https://ubuntu.com/aws/pro
+
+Expanded Security Maintenance for Applications is not enabled.
+
+93 updates can be applied immediately.
+To see these additional updates run: apt list --upgradable
+
+1 additional security update can be applied with ESM Apps.
+Learn more about enabling ESM Apps service at https://ubuntu.com/esm
+
+
+Last login: Sat Mar 15 14:12:09 2025 from 101.0.63.45
+ubuntu@ip-172-31-22-77:~$ docker images
+REPOSITORY         TAG             IMAGE ID       CREATED         SIZE
+two-tier-backend   latest          482cfa3e3f79   2 days ago      391MB
+flask-app          latest          9292f720fa42   3 days ago      1.01GB
+java-app           latest          3315249a58c0   3 days ago      326MB
+mysql              latest          5568fddd4f66   7 weeks ago     797MB
+hello-world        latest          74cc54e27dc4   7 weeks ago     10.1kB
+python             3.9-slim        1a47c1aaa88f   3 months ago    126MB
+python             3.7             16d93ae3411b   20 months ago   994MB
+openjdk            17-jdk-alpine   264c9bdce361   3 years ago     326MB
+ubuntu@ip-172-31-22-77:~$ docker rmi 264c9bdce361 16d93ae3411b 3315249a58c0
+Error response from daemon: conflict: unable to delete 264c9bdce361 (cannot be forced) - image has dependent child images
+Error response from daemon: conflict: unable to delete 16d93ae3411b (cannot be forced) - image has dependent child images
+Error response from daemon: conflict: unable to delete 3315249a58c0 (must be forced) - image is being used by stopped container 691eaf50d6eb
+ubuntu@ip-172-31-22-77:~$ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+ubuntu@ip-172-31-22-77:~$ docker ps  -a
+CONTAINER ID   IMAGE                     COMMAND           CREATED      STATUS                   PORTS     NAMES
+5ab2f42a2d83   two-tier-backend:latest   "python app.py"   2 days ago   Exited (1) 3 hours ago             keen_goldberg
+9249b9f7260a   two-tier-backend:latest   "python app.py"   2 days ago   Exited (1) 2 days ago              strange_kapitsa
+f37607d23986   flask-app                 "python run.py"   3 days ago   Exited (0) 3 days ago              loving_yonath
+c9281c7c69c7   flask-app                 "python run.py"   3 days ago   Exited (0) 3 days ago              distracted_pasteur
+691eaf50d6eb   java-app                  "java Main"       3 days ago   Exited (0) 3 days ago              beautiful_dhawan
+55b3fea71706   hello-world               "/hello"          3 days ago   Exited (0) 3 days ago              crazy_kilby
+ubuntu@ip-172-31-22-77:~$ docker rm 691eaf50d6eb
+691eaf50d6eb
+ubuntu@ip-172-31-22-77:~$ docker rm 55b3fea71706 c9281c7c69c7 f37607d23986
+55b3fea71706
+c9281c7c69c7
+f37607d23986
+ubuntu@ip-172-31-22-77:~$ docker images
+REPOSITORY         TAG             IMAGE ID       CREATED         SIZE
+two-tier-backend   latest          482cfa3e3f79   2 days ago      391MB
+flask-app          latest          9292f720fa42   3 days ago      1.01GB
+java-app           latest          3315249a58c0   3 days ago      326MB
+mysql              latest          5568fddd4f66   7 weeks ago     797MB
+hello-world        latest          74cc54e27dc4   7 weeks ago     10.1kB
+python             3.9-slim        1a47c1aaa88f   3 months ago    126MB
+python             3.7             16d93ae3411b   20 months ago   994MB
+openjdk            17-jdk-alpine   264c9bdce361   3 years ago     326MB
+ubuntu@ip-172-31-22-77:~$ docker rmi 264c9bdce361 16d93ae3411b 74cc54e27dc4 3315249a58c0 9292f720fa42
+Untagged: hello-world:latest
+Untagged: hello-world@sha256:bfbb0cc14f13f9ed1ae86abc2b9f11181dc50d779807ed3a3c5e55a6936dbdd5
+Deleted: sha256:74cc54e27dc41bb10dc4b2226072d469509f2f22f1a3ce74f4a59661a1d44602
+Deleted: sha256:63a41026379f4391a306242eb0b9f26dc3550d863b7fdbb97d899f6eb89efe72
+Untagged: java-app:latest
+Deleted: sha256:3315249a58c05c154f62d2128d16bcf1585dcca23fb4bf57173ebddb37e3e215
+Deleted: sha256:7402d6be664bef2acd6c85f7b7ff341c985bcf9b6081acd7afc7d21bf5b2387d
+Deleted: sha256:2e78c3bc76bc5bf9e9c95c344a1a045bd048dd9a038f382af3f87cdcda964244
+Deleted: sha256:982ed9d0be201a23964d6c71c1f0ee3ad8080319dffa66f3e98b6f52780ccf77
+Deleted: sha256:96041b4702d4c7365dd00fffb8e6ea218c1348539e662ec0cf1635b4e5360ecf
+Deleted: sha256:6f40d7919dc6ae8a00812e231b605c82ba57f9d89609406af4eb2735d838650e
+Deleted: sha256:d236981e3769a88c07b2919b0efcfb14f2a37e422866ca6d1fdee62f794d2d0d
+Untagged: flask-app:latest
+Deleted: sha256:9292f720fa4251539d96516ef114b8b1824887b412ebf2ea2e2dd7f5458fa3c1
+Deleted: sha256:658803d48c4db8a0bd7af08a8d90781c1735543a827e4d2fb2724800935da4d9
+Deleted: sha256:5c423c547327bf852c0901357124a76782fe08a1921aaaee02978d45684095de
+Deleted: sha256:97a96eaf55bf646803fa865118731d09c649bd4ae7098e707bf3aadcf9617314
+Deleted: sha256:20d127dfed467557a9f93f54225d1931e61839df8477d2bb8f54a4d42668666e
+Deleted: sha256:13b05565215fee2d6fe1a1472619e948a9aeb2f63b4bf604bcba9395976c82d1
+Deleted: sha256:6bd2bc1505bc3c4e4f6bedfe4d134d7c1460a628b024dc4af0fd75aa11bb86b2
+Error response from daemon: conflict: unable to delete 264c9bdce361 (cannot be forced) - image has dependent child images
+Error response from daemon: conflict: unable to delete 16d93ae3411b (cannot be forced) - image has dependent child images
+ubuntu@ip-172-31-22-77:~$ docker compose up
+no configuration file provided: not found
+ubuntu@ip-172-31-22-77:~$ cd projects/
+ubuntu@ip-172-31-22-77:~/projects$ ls
+flask-app-ecs  simple-java-docker  two-tier-flask-app
+ubuntu@ip-172-31-22-77:~/projects$ rm -rf flask-app-ecs
+ubuntu@ip-172-31-22-77:~/projects$ rm -rf simple-java-docker
+ubuntu@ip-172-31-22-77:~/projects$ ls
+two-tier-flask-app
+ubuntu@ip-172-31-22-77:~/projects$ cd two-tier-flask-app/
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ ls
+Dockerfile             Jenkinsfile  README.md  docker-compose.yml  eks-manifests  message.sql       templates
+Dockerfile-multistage  Makefile     app.py     dummy.txt           k8s            requirements.txt
+ubuntu@ip-172-31-22-77:~/projects/two-tier-flask-app$ docker compose up
+WARN[0000] The "UID" variable is not set. Defaulting to a blank string.
+WARN[0000] The "GID" variable is not set. Defaulting to a blank string.
+WARN[0000] /home/ubuntu/projects/two-tier-flask-app/docker-compose.yml: `version` is obsolete
+[+] Running 19/23
+ ⠹ mysql [⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿] 137.9MB / 137.9MB Pulling                                                                                                                  19.2s
+   ✔ 20e4dcae4c69 Pull complete                                                                                                                                    8.1s
+   ✔ 1c56c3d4ce74 Pull complete                                                                                                                                    8.2s
+   ✔ e9f03a1c24ce Pull complete                                                                                                                                    8.3s
+   ✔ 68c3898c2015 Pull complete                                                                                                                                    8.7s
+   ✔ 6b95a940e7b6 Pull complete                                                                                                                                    8.7s
+   ✔ 90986bb8de6e Pull complete                                                                                                                                    8.8s
+   ✔ ae71319cb779 Pull complete                                                                                                                                   10.9s
+   ✔ ffc89e9dfd88 Pull complete                                                                                                                                   10.9s
+   ⠋ 43d05e938198 Extracting      [==================================================>]  56.29MB/56.29MB                                                          19.0s
+   ✔ 064b2d298fba Download complete                                                                                                                                2.6s
+   ✔ df9a4d85569b Download complete                                                                                                                                2.7s
+ ⠹ flask-app [⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿] 144.9MB / 148.9MB Pulling                                                                                                               19.2s
+   ✔ c29f5b76f736 Pull complete                                                                                                                                    4.9s
+   ✔ 9315c4821e72 Pull complete                                                                                                                                    5.2s
+   ✔ 7e8ac65e25aa Pull complete                                                                                                                                    7.1s
+   ✔ b26995e9f45f Pull complete                                                                                                                                    7.1s
+   ✔ f27e9cca196b Pull complete                                                                                                                                    7.2s
+   ✔ ebd02fc03a99 Pull complete                                                                                                                                   16.4s
+   ✔ 95127ac76e38 Pull complete                                                                                                                                   16.5s
+   ✔ cabf59ff0be5 Pull complete                                                                                                                                   17.3s
+   ✔ 39c09f910276 Pull complete                                                                                                                                   17.9s
+   ⠴ e6201429738d Extracting      [======================>                            ]  3.342MB/7.332MB                                                          19.0s
+failed to register layer: write /var/lib/rpm/Packages: no space left on device
+```
+
+#### Docker remove multiplte images
+
+```
+ubuntu@ip-172-31-22-77:~$ docker images
+REPOSITORY                        TAG             IMAGE ID       CREATED         SIZE
+two-tier-backend                  latest          482cfa3e3f79   2 days ago      391MB
+vimleshverma16/two-tier-backend   latest          482cfa3e3f79   2 days ago      391MB
+mysql                             latest          5568fddd4f66   7 weeks ago     797MB
+python                            3.9-slim        1a47c1aaa88f   3 months ago    126MB
+python                            3.7             16d93ae3411b   20 months ago   994MB
+openjdk                           17-jdk-alpine   264c9bdce361   3 years ago     326MB
+ubuntu@ip-172-31-22-77:~$ docker rmi $(Docker images -aq)
+Command 'Docker' not found, did you mean:
+  command 'docker' from snap docker (27.5.1)
+  command 'docker' from deb docker.io (26.1.3-0ubuntu1~24.04.1)
+  command 'docker' from deb podman-docker (4.9.3+ds1-1ubuntu0.2)
+See 'snap info <snapname>' for additional versions.
+"docker rmi" requires at least 1 argument.
+See 'docker rmi --help'.
+
+Usage:  docker rmi [OPTIONS] IMAGE [IMAGE...]
+
+Remove one or more images
+ubuntu@ip-172-31-22-77:~$ docker rmi $(docker images -aq)
+Untagged: mysql:latest
+Untagged: mysql@sha256:146682692a3aa409eae7b7dc6a30f637c6cb49b6ca901c2cd160becc81127d3b
+Deleted: sha256:5568fddd4f66008ebae555bfee3e999a8f8e6516fbe974e0af11013e83e241fd
+Deleted: sha256:dcfb7b5fc76a9fc636468772924a0b94f399f3215b44a1330efc9b3ab7387c53
+Deleted: sha256:4141362c311e6120b69cd765cda0d4169d25c6837cfd00c2d1db0c3211ae937b
+Deleted: sha256:060ecb06512a7cfc2d519dd0466b198154633e61df0bab3b55e559ce99113cf3
+Deleted: sha256:ca5252e654f6bd8d0ab62227c38d7070049aa95913979c3638a5a632f9bc1cd0
+Deleted: sha256:96436c987a3a6a85114df571d96f7c51cf23e7b90804939ff6684824b64c1d27
+Deleted: sha256:e1074a2c0f4d3d6940fe7b384f91b9a8fc9f29bdb59141cd8ec915c7cdf1a45e
+Deleted: sha256:98e974da3915c2bd53bb2fe8b31e59d039515953d34326bd17773f1dcdc6b981
+Deleted: sha256:c8f1c40f14209c25b17ec74892c0aeaee503f4521c160dad8ea4df0d6920ef97
+Deleted: sha256:94f93b2b7f8c27e5763d0388aa03e2816def806b60448a4cef575acb674b8588
+Deleted: sha256:d7b2257a2277cf62be373f5e32a77274c67cdcdb474af84f2f01b95d8f6ebd0d
+Untagged: python:3.7
+Untagged: python@sha256:eedf63967cdb57d8214db38ce21f105003ed4e4d0358f02bedc057341bcf92a0
+Deleted: sha256:16d93ae3411be3db255b6b52fdfc155a0dff0f697c2e4e3d862caf8d978830b2
+Deleted: sha256:30aa40cfcfad4b965cbc5919d97c12ebc649ae816ff99b0b8b38d5d061d8ed14
+Deleted: sha256:1911921e665745d0eea01bc79b3226c4b0c5e571922cb09c63e38f63b95ba643
+Deleted: sha256:696550003a9ab38411ac5a86e4c3d75070b1b50ef9b0fe517c883c37dc50783a
+Deleted: sha256:9329601d29d4d6b2db0ed302d6cd6b3d40515900f1612701564ef7ca04a51d60
+Deleted: sha256:3382bea0617cd484ec676f6942b0ba2a89aba3f780f664d45b1703d80e0f92a5
+Deleted: sha256:cb1fa8b4f1a65c7e07ad0609926c331536d4cc9572d62ac801f9dd5a38140bc4
+Deleted: sha256:ccbecb7ab1ffe3c79a42e78eeb9a211e449a900e76c0991d32be592f5a4b1853
+Deleted: sha256:7c85cfa30cb11b7606c0ee84c713a8f6c9faad7cb7ba92f1f33ba36d4731cc82
+Untagged: openjdk:17-jdk-alpine
+Untagged: openjdk@sha256:4b6abae565492dbe9e7a894137c966a7485154238902f2f25e9dbd9784383d81
+Deleted: sha256:264c9bdce361556ba6e685e401662648358980c01151c3d977f0fdf77f7c26ab
+Deleted: sha256:c886627e0a95706b0d25b7e38bc0578020aec8dde243a684a0c795e3221f3a84
+Deleted: sha256:babf6cf0d64d72bad69955496ee646e0b46b9e7bae2504351c30fbc0261800a8
+Deleted: sha256:72e830a4dff5f0d5225cdc0a320e85ab1ce06ea5673acfe8d83a7645cbd0e9cf
+Error response from daemon: conflict: unable to delete 482cfa3e3f79 (must be forced) - image is referenced in multiple repositories
+Error response from daemon: conflict: unable to delete 482cfa3e3f79 (must be forced) - image is referenced in multiple repositories
+Error response from daemon: conflict: unable to delete 1ac6fc93085e (cannot be forced) - image has dependent child images
+Error response from daemon: conflict: unable to delete 5c396f68e74a (cannot be forced) - image has dependent child images
+Error response from daemon: conflict: unable to delete d15cbc3e831a (cannot be forced) - image has dependent child images
+Error response from daemon: conflict: unable to delete 4535d55739e0 (cannot be forced) - image has dependent child images
+Error response from daemon: conflict: unable to delete 8acb4b49952e (cannot be forced) - image has dependent child images
+Error response from daemon: conflict: unable to delete 66ae3293a875 (cannot be forced) - image has dependent child images
+Error response from daemon: conflict: unable to delete 1a47c1aaa88f (cannot be forced) - image has dependent child images
+ubuntu@ip-172-31-22-77:~$ docker images
+REPOSITORY                        TAG        IMAGE ID       CREATED        SIZE
+two-tier-backend                  latest     482cfa3e3f79   2 days ago     391MB
+vimleshverma16/two-tier-backend   latest     482cfa3e3f79   2 days ago     391MB
+python                            3.9-slim   1a47c1aaa88f   3 months ago   126MB
+ubuntu@ip-172-31-22-77:~$ docker rmi 1a47c1aaa88f
+Error response from daemon: conflict: unable to delete 1a47c1aaa88f (cannot be forced) - image has dependent child images
+ubuntu@ip-172-31-22-77:~$ docker images --filter since=1a47c1aaa88f
+REPOSITORY                        TAG       IMAGE ID       CREATED      SIZE
+two-tier-backend                  latest    482cfa3e3f79   2 days ago   391MB
+vimleshverma16/two-tier-backend   latest    482cfa3e3f79   2 days ago   391MB
+ubuntu@ip-172-31-22-77:~$ docker rmi -f  482cfa3e3f79
+Untagged: two-tier-backend:latest
+Untagged: vimleshverma16/two-tier-backend:latest
+Untagged: vimleshverma16/two-tier-backend@sha256:768ba0da39d1dd6360f3f7443f874d0f24b13f73ba56307383b5357c43e7bdee
+Deleted: sha256:482cfa3e3f792272ec45e4d542e9fc526c128557cbbf17fdf2d9d7a59ac0634e
+Deleted: sha256:1ac6fc93085e971384b5a169c78da886aa9b370fa54153b131d198d199603dc0
+Deleted: sha256:c0fbb9f4e1265dfcbed7ad0daaccc5a45b716e5453ba4431c5e27984cc1ea5f1
+Deleted: sha256:5c396f68e74a4f5bb5fe8acabefee99539e6ad83a45e33462a5c93fcf83626c2
+Deleted: sha256:7f1a76c0f47ed3cc0f53d275f716f106e171fec95d3e400bf04e687b91c33ec3
+Deleted: sha256:d15cbc3e831aa83fc71f9d95658f727964194bb391cfdc88a438dc0fa7bd741f
+Deleted: sha256:767d40cae566c71eb4a496ac62b9611ba55161292a5a51d2dcebe539830401db
+Deleted: sha256:4535d55739e0c9cd8bd4ac389e34bc09b5622376d980b6615bd2ebac5d0f3751
+Deleted: sha256:aa617b4e56c0e5d1b28932a1c8d0ae5e6d0d0df281042e99f7e7809093ec91d7
+Deleted: sha256:8acb4b49952e26af2c31f7258137f8bba0ab71d06dbf361f3338f2d438b176dd
+Deleted: sha256:271f8ad0706bb70fe0a84589ae3489f27b0b6857d559daddae99f051e963591c
+Deleted: sha256:66ae3293a875d21f12b77f87327b663ffe0d321984e0e9477477b735a76c9a04
+Deleted: sha256:8b33f0fcbd9eb3930e19212f357727bb5e7e8ea47f7e0bb6ac0a1e37bd1ae4b6
+ubuntu@ip-172-31-22-77:~$ docker rmi -f  482cfa3e3f79
+Error response from daemon: No such image: 482cfa3e3f79:latest
+ubuntu@ip-172-31-22-77:~$ docker images
+REPOSITORY   TAG        IMAGE ID       CREATED        SIZE
+python       3.9-slim   1a47c1aaa88f   3 months ago   126MB
+ubuntu@ip-172-31-22-77:~$ docker rmi 1a47c1aaa88f
+Untagged: python:3.9-slim
+Untagged: python@sha256:d1fd807555208707ec95b284afd10048d0737e84b5f2d6fdcbed2922b9284b56
+Deleted: sha256:1a47c1aaa88fa84511b9bbd99a17ec50c87b0075bc116fc596ba20518667823c
+Deleted: sha256:105ac661dc3e68bac9edd00a527114b512b9055f118cc0a2b2b975afbc7cbdc1
+Deleted: sha256:6d2ca8fc11250be5bda00a69def57c09cdfb34647ec794a7690c37e735ce16e9
+Deleted: sha256:6522a7e23f89893130163e602bac07ba5c9b6d4c4fde0fc988ba9468e2b57df3
+Deleted: sha256:5f1ee22ffb5e68686db3dcb6584eb1c73b5570615b0f14fabb070b96117e351d
+ubuntu@ip-172-31-22-77:~$
+```
+
+
+# Docker Important commands 
+```
+ubuntu@ip-172-31-22-77:~$ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+ubuntu@ip-172-31-22-77:~$ docker ps  -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+ubuntu@ip-172-31-22-77:~$ docker conatiner ls
+docker: 'conatiner' is not a docker command.
+See 'docker --help'
+ubuntu@ip-172-31-22-77:~$ docker container ls
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+```
+
+#### Multi stage docker build 
+
+```
+ubuntu@ip-172-31-22-77:~/flask-app-ecs$ docker build -t flaskapp:latest .
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  72.19kB
+Step 1/6 : FROM python:3.9-slim
+3.9-slim: Pulling from library/python
+7cf63256a31a: Pull complete
+82a59f028fa3: Pull complete
+09f8c21e9f8e: Pull complete
+fb0009da06dd: Pull complete
+Digest: sha256:d1fd807555208707ec95b284afd10048d0737e84b5f2d6fdcbed2922b9284b56
+Status: Downloaded newer image for python:3.9-slim
+ ---> 1a47c1aaa88f
+Step 2/6 : WORKDIR /app
+ ---> Running in 573871e08d2a
+ ---> Removed intermediate container 573871e08d2a
+ ---> 5c94ab4f4dcd
+Step 3/6 : COPY . .
+ ---> eb8c65ac32f1
+Step 4/6 : RUN pip install -r requirements.txt
+ ---> Running in 36577ec3b395
+Collecting flask==2.2.2
+  Downloading Flask-2.2.2-py3-none-any.whl (101 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 101.5/101.5 kB 6.3 MB/s eta 0:00:00
+Collecting Werkzeug==2.2.2
+  Downloading Werkzeug-2.2.2-py3-none-any.whl (232 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 232.7/232.7 kB 19.2 MB/s eta 0:00:00
+Collecting Jinja2>=3.0
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 18.6 MB/s eta 0:00:00
+Collecting itsdangerous>=2.0
+  Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Collecting click>=8.0
+  Downloading click-8.1.8-py3-none-any.whl (98 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.2/98.2 kB 12.1 MB/s eta 0:00:00
+Collecting importlib-metadata>=3.6.0
+  Downloading importlib_metadata-8.6.1-py3-none-any.whl (26 kB)
+Collecting MarkupSafe>=2.1.1
+  Downloading MarkupSafe-3.0.2-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (20 kB)
+Collecting zipp>=3.20
+  Downloading zipp-3.21.0-py3-none-any.whl (9.6 kB)
+Installing collected packages: zipp, MarkupSafe, itsdangerous, click, Werkzeug, Jinja2, importlib-metadata, flask
+Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.2 Werkzeug-2.2.2 click-8.1.8 flask-2.2.2 importlib-metadata-8.6.1 itsdangerous-2.2.0 zipp-3.21.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip is available: 23.0.1 -> 25.0.1
+[notice] To update, run: pip install --upgrade pip
+ ---> Removed intermediate container 36577ec3b395
+ ---> 76f4f70c7404
+Step 5/6 : EXPOSE 80
+ ---> Running in 0ab2cea0f9ac
+ ---> Removed intermediate container 0ab2cea0f9ac
+ ---> 4be9354d7eee
+Step 6/6 : CMD ["python","run.py"]
+ ---> Running in ae43ac8bc74f
+ ---> Removed intermediate container ae43ac8bc74f
+ ---> 9d6d2f58daa9
+Successfully built 9d6d2f58daa9
+Successfully tagged flaskapp:latest
+ubuntu@ip-172-31-22-77:~/flask-app-ecs$ ls
+Dockerfile  Dockerfile-multi  README.md  app.py  requirements.txt  run.py
+ubuntu@ip-172-31-22-77:~/flask-app-ecs$ cat dockerfile-multi
+cat: dockerfile-multi: No such file or directory
+ubuntu@ip-172-31-22-77:~/flask-app-ecs$ cat Dockerfile-multi
+# Build Stage
+FROM python:3.9-slim AS builder
+WORKDIR /app
+
+# Copy dependency file first for efficient caching
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt --target=/app/deps
+
+# Copy application source code
+COPY . .
+
+# Final Distroless Stage
+FROM gcr.io/distroless/python3-debian11
+WORKDIR /app
+
+# Copy dependencies from the builder stage
+COPY --from=builder /app/deps /app/deps
+COPY --from=builder /app .
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH="/app/deps"
+
+# Expose the application port
+EXPOSE 80
+
+# Run the application
+CMD ["run.py"]
+
+ubuntu@ip-172-31-22-77:~/flask-app-ecs$ ls
+Dockerfile  Dockerfile-multi  README.md  app.py  requirements.txt  run.py
+ubuntu@ip-172-31-22-77:~/flask-app-ecs$ rm Dockerfile
+ubuntu@ip-172-31-22-77:~/flask-app-ecs$ mv Dockerfile-multi Dockerfile
+ubuntu@ip-172-31-22-77:~/flask-app-ecs$ docker build -t flask-mini .
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  71.17kB
+Step 1/13 : FROM python:3.9-slim AS builder
+ ---> 1a47c1aaa88f
+Step 2/13 : WORKDIR /app
+ ---> Using cache
+ ---> 5c94ab4f4dcd
+Step 3/13 : COPY requirements.txt .
+ ---> a1fe7927132c
+Step 4/13 : RUN pip install --no-cache-dir -r requirements.txt --target=/app/deps
+ ---> Running in 0e89391afa4b
+Collecting flask==2.2.2
+  Downloading Flask-2.2.2-py3-none-any.whl (101 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 101.5/101.5 kB 7.4 MB/s eta 0:00:00
+Collecting Werkzeug==2.2.2
+  Downloading Werkzeug-2.2.2-py3-none-any.whl (232 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 232.7/232.7 kB 33.7 MB/s eta 0:00:00
+Collecting click>=8.0
+  Downloading click-8.1.8-py3-none-any.whl (98 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.2/98.2 kB 280.9 MB/s eta 0:00:00
+Collecting itsdangerous>=2.0
+  Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Collecting importlib-metadata>=3.6.0
+  Downloading importlib_metadata-8.6.1-py3-none-any.whl (26 kB)
+Collecting Jinja2>=3.0
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 244.1 MB/s eta 0:00:00
+Collecting MarkupSafe>=2.1.1
+  Downloading MarkupSafe-3.0.2-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (20 kB)
+Collecting zipp>=3.20
+  Downloading zipp-3.21.0-py3-none-any.whl (9.6 kB)
+Installing collected packages: zipp, MarkupSafe, itsdangerous, click, Werkzeug, Jinja2, importlib-metadata, flask
+Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.2 Werkzeug-2.2.2 click-8.1.8 flask-2.2.2 importlib-metadata-8.6.1 itsdangerous-2.2.0 zipp-3.21.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip is available: 23.0.1 -> 25.0.1
+[notice] To update, run: pip install --upgrade pip
+ ---> Removed intermediate container 0e89391afa4b
+ ---> 8c77e8381d1a
+Step 5/13 : COPY . .
+ ---> f72112c86d2b
+Step 6/13 : FROM gcr.io/distroless/python3-debian11
+latest: Pulling from distroless/python3-debian11
+1c56d6035a42: Pulling fs layer
+e33bce57de28: Pulling fs layer
+473d8557b1b2: Pulling fs layer
+b6824ed73363: Pull complete
+7c12895b777b: Pull complete
+33e068de2649: Pull complete
+5664b15f108b: Pull complete
+27be814a09eb: Pull complete
+4aa0ea1413d3: Pull complete
+9ef7d74bdfdf: Pull complete
+9112d77ee5b1: Pull complete
+83f8d4690e1f: Pull complete
+a4ba90834fb4: Pull complete
+df368711b362: Pull complete
+e89169bec965: Pull complete
+7f3501c931c2: Pull complete
+88934a1bc18c: Pull complete
+a3aad1f578f7: Pull complete
+fcaeec876d0a: Pull complete
+5ecf944de9e0: Pull complete
+784ea62d6360: Pull complete
+2200e590120d: Pull complete
+fe603769b328: Pull complete
+0e8b6218a538: Pull complete
+a2ed3634dacb: Pull complete
+f70eb0cf4e89: Pull complete
+5865c6aec071: Pull complete
+dc31a37127e6: Pull complete
+2ab3301941be: Pull complete
+c3be584dba73: Pull complete
+db0e7ae97d20: Pull complete
+9cb4ee2e5d0b: Pull complete
+8542013a0899: Pull complete
+e2dabd1add69: Pull complete
+254f48094ef6: Pull complete
+ce5282d6d71a: Pull complete
+3b4e92389233: Pull complete
+672b14ebb9c3: Pull complete
+54a763b34f4e: Pull complete
+a18c1babdfad: Pull complete
+ad398edc2347: Pull complete
+87e4cb9869cd: Pull complete
+b9ef5a00d984: Pull complete
+0d9fabdeb7ce: Pull complete
+4d41928716cf: Pull complete
+c8d474c17886: Pull complete
+Digest: sha256:72c0ee6f962df1ad412dc94d0cdf8a0e3197447235da79fa93b2f3e1ac4d2f4e
+Status: Downloaded newer image for gcr.io/distroless/python3-debian11:latest
+ ---> db7c2faa8433
+Step 7/13 : WORKDIR /app
+ ---> Running in 2535707fb2bf
+ ---> Removed intermediate container 2535707fb2bf
+ ---> 1bf7c0b9e563
+Step 8/13 : COPY --from=builder /app/deps /app/deps
+ ---> a2037dead819
+Step 9/13 : COPY --from=builder /app .
+^[[B ---> 3f6d754325a8
+Step 10/13 : ENV PYTHONUNBUFFERED=1
+ ---> Running in 1138a0227cea
+ ---> Removed intermediate container 1138a0227cea
+ ---> 06dc12ef88df
+Step 11/13 : ENV PYTHONPATH="/app/deps"
+ ---> Running in 43dd847aa918
+ ---> Removed intermediate container 43dd847aa918
+ ---> ab64f1ce4b7b
+Step 12/13 : EXPOSE 80
+ ---> Running in e6e60e9f0725
+ ---> Removed intermediate container e6e60e9f0725
+ ---> 0153bcbc6ec7
+Step 13/13 : CMD ["run.py"]
+ ---> Running in 06ee30b199b6
+ ---> Removed intermediate container 06ee30b199b6
+ ---> 2dd462ec4c9c
+Successfully built 2dd462ec4c9c
+Successfully tagged flask-mini:latest
+ubuntu@ip-172-31-22-77:~/flask-app-ecs$ docker images
+REPOSITORY                           TAG        IMAGE ID       CREATED          SIZE
+flask-mini                           latest     2dd462ec4c9c   6 seconds ago    62.8MB
+<none>                               <none>     f72112c86d2b   12 seconds ago   136MB
+flaskapp                             latest     9d6d2f58daa9   16 minutes ago   137MB
+python                               3.9-slim   1a47c1aaa88f   3 months ago     126MB
+gcr.io/distroless/python3-debian11   latest     db7c2faa8433   N/A              54.6MB
+ubuntu@ip-172-31-22-77:~/flask-app-ecs$
+```
