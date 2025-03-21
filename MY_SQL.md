@@ -1,0 +1,67 @@
+
+
+-- Use DROP TABLE if you no longer need the table.
+-- Use TRUNCATE TABLE if you want to clear all data but keep the table.
+
+```
+SELECT DISTINCT CITY
+FROM STATION
+WHERE CITY LIKE "a%" 
+   or CITY LIKE "e%"
+   or CITY LIKE "i%"
+   or CITY LIKE "o%"
+   or CITY LIKE "u%";
+
+
+starting and ending both with vowels
+
+SELECT CITY  
+FROM STATION  
+WHERE LEFT(CITY, 1) IN ('A', 'E', 'I', 'O', 'U')  
+AND RIGHT(CITY, 1) IN ('A', 'E', 'I', 'O', 'U');
+
+```
+
+
+Execution Flow 
+
+Query the two cities in STATION with the shortest and longest CITY names, as well as their respective lengths (i.e.: number of characters in the name). If there is more than one smallest or largest city, choose the one that comes first when ordered alphabetically. 
+
+```
+(
+SELECT CITY,CHAR_LENGTH(CITY) AS NAME_LENGTH
+FROM STATION
+ORDER BY NAME_LENGTH ASC,CITY ASC
+LIMIT 1   
+)
+UNION ALL
+(
+SELECT CITY,CHAR_LENGTH(CITY) AS NAME_LENGTH
+FROM STATION
+ORDER BY NAME_LENGTH DESC,CITY DESC
+LIMIT 1  
+);
+
+🚀 Order of Execution in SQL
+
+1️⃣ FROM STATION
+
+    The database first identifies the table (STATION) from which it needs to fetch data.
+
+2️⃣ SELECT CITY, CHAR_LENGTH(CITY) AS NAME_LENGTH
+
+    It retrieves the CITY column.
+    It calculates the length of each city name using CHAR_LENGTH(CITY).
+    The calculated length is assigned the alias NAME_LENGTH.
+
+3️⃣ ORDER BY NAME_LENGTH ASC, CITY ASC
+
+    The database sorts the rows:
+        First, by NAME_LENGTH in ascending order (smallest name first).
+        If there is a tie (same length), it sorts alphabetically (A → Z) based on CITY.
+
+4️⃣ LIMIT 1
+
+    After sorting, only the first row is returned (the shortest city name, alphabetically first in case of a tie).
+
+```
