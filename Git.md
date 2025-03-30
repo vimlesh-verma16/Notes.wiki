@@ -80,3 +80,23 @@ git checkout <commit id> "C:\GitRepos\MyProject\SomeFile.cs"
 git commit -m "Remove the SomeFile.cs from PR"
 git push -f
 ```
+
+----------------------------
+
+# Advanced Commands: 
+```
+git reset --soft HEAD~1 : WORK — This removes the last commit but keeps your changes intact so you can fix them in your local. 
+git blame filename.ext : WORK — This shows who changed each line in a file — perfect for tracking bugs (or reminding your teammate that they broke something and now it’s their turn to take responsibility).
+git config --global alias.cm "commit -m" :  WORK — Now, instead ofgit commit -m, just type git cm. Time saver!
+git config --global alias.st "status" 
+git checkout -- filename.ext :  WORK — This reverts the file to its last committed state. No stress, no mess. 
+git checkout - : WORK — This takes you back to the last branch you were on — just like hitting ‘Undo’ on your branch navigation. So quick and easy.
+git branch -d branch-name   # Delete locally
+git push origin --delete branch-name  # Delete remotely :  WORK — Keeps your repo clean and organized!
+git log --oneline --graph --decorate --all :  WORK — This shows a beautiful, easy-to-read commit history.  
+git commit --amend -m "New message" : WORK — This updates your last commit message without creating a new commit.
+git clone --depth=1 repo-url.git : WORK — Perfect when you don’t need old commits and want a fast setup. 
+
+```
+
+
