@@ -10,6 +10,14 @@ git push -u origin master
 ```
 
 ----------------------------------------------------
+### Edit last commit and add files that were not added
+```
+git add .
+git commit --amend --no-edit
+git push --force
+```
+--------------------------------------------------
+
 ### squash changes into 1 commit
 ```
 git rebase -i HEAD~10
