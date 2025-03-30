@@ -57,15 +57,20 @@ Now add TEMPLATE_DIR in Dirs
 
 #### Models (Django level two )
 
-Model class should be named as:  Product(ProductCategory) and not Products 
+CRUD Operations: 
+Create  --  POST
+Retrieve/List/Search  --  GET
+Update  --  PUT/Patch/POST
+Delete  --  Delete
+
+Model class should always be named as:  Product(ProductCategory) and not Products 
 
 ```
-python manage.py makemigrations first_app 
+python manage.py makemigrations  
 python manage.py migrate
 ```
 Now go to admin and register your models
 admin.site.register(Webpage)
-
 
 python manage.py shell (to test our models)
 >>> from first_app.models import Topic
