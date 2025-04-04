@@ -3,7 +3,24 @@
 -- Use DROP TABLE if you no longer need the table.
 -- Use TRUNCATE TABLE if you want to clear all data but keep the table.
 
+
+
 ```
+Query the list of CITY names from STATION that either do not start with vowels or do not end with vowels. Your result cannot contain duplicates.
+
+SELECT DISTINCT CITY
+FROM STATION
+WHERE CITY NOT LIKE 'A%' 
+AND CITY NOT LIKE 'E%' 
+AND CITY NOT LIKE 'I%' 
+AND CITY NOT LIKE 'O%' 
+AND CITY NOT LIKE 'U%'
+OR CITY NOT LIKE '%A' 
+AND CITY NOT LIKE '%E' 
+AND CITY NOT LIKE '%I' 
+AND CITY NOT LIKE '%O' 
+AND CITY NOT LIKE '%U';
+
 SELECT DISTINCT CITY
 FROM STATION
 WHERE CITY LIKE "a%" 
