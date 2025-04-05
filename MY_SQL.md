@@ -1,7 +1,16 @@
 -- Use DROP TABLE if you no longer need the table.
 -- Use TRUNCATE TABLE if you want to clear all data but keep the table.
 
+
+
 ```
+Query the Western Longitude (LONG_W) for the largest Northern Latitude (LAT_N) in STATION that is less than . Round your answer to decimal places.
+
+SELECT ROUND(MAX(LONG_W),4)
+FROM STATION
+WHERE  LAT_N  = (SELECT MAX(LAT_N) 
+                 FROM STATION 
+                 WHERE LAT_N < 137.2345)
 -----------------------------
 
 SELECT CONCAT('There are a total of ', COUNT(*), ' ', LOWER(occupation), 's.') AS result
