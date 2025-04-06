@@ -1,3 +1,7 @@
+
+![image](https://github.com/user-attachments/assets/3a4c3c6a-7688-4af5-b2e1-896de3b22775)
+
+
 -- Use DROP TABLE if you no longer need the table.
 -- Use TRUNCATE TABLE if you want to clear all data but keep the table.
 
@@ -18,8 +22,10 @@ WHERE rn IN (
 
 ------------------------------
 
+
 SELECT ROUND(SQRT(POW(MIN(LAT_N) - MAX(LAT_N), 2) + POW(MAX(LONG_W) - MIN(LONG_W), 2)),4)
 FROM STATION ;
+
 
 --------------------------------
 Query the Western Longitude (LONG_W) for the largest Northern Latitude (LAT_N) in STATION that is less than . Round your answer to decimal places.
