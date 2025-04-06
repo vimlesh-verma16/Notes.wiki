@@ -15,7 +15,9 @@ WHERE rn IN (
     FLOOR((total_rows + 1) / 2),
     CEIL((total_rows + 1) / 2)
 );
+
 ------------------------------
+
 SELECT ROUND(SQRT(POW(MIN(LAT_N) - MAX(LAT_N), 2) + POW(MAX(LONG_W) - MIN(LONG_W), 2)),4)
 FROM STATION ;
 
