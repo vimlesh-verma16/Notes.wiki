@@ -2,8 +2,20 @@
 -- Use TRUNCATE TABLE if you want to clear all data but keep the table.
 
 
-
-```
+WITH ordered_lat AS (
+    SELECT 
+        LAT_N,
+        ROW_NUMBER() OVER (ORDER BY LAT_N) AS rn,
+        COUNT(*) OVER () AS total_rows
+    FROM STATION
+)
+SELECT ROUND(AVG(LAT_N), 4) AS median_lat
+FROM ordered_lat
+WHERE rn IN (
+    FLOOR((total_rows + 1) / 2),
+    CEIL((total_rows + 1) / 2)
+);
+------------------------------
 SELECT ROUND(SQRT(POW(MIN(LAT_N) - MAX(LAT_N), 2) + POW(MAX(LONG_W) - MIN(LONG_W), 2)),4)
 FROM STATION ;
 
