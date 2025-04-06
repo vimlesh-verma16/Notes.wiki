@@ -1,9 +1,13 @@
 
 ![image](https://github.com/user-attachments/assets/3a4c3c6a-7688-4af5-b2e1-896de3b22775)
 
+Some DDL Commands and Usage 
 
 -- Use DROP TABLE if you no longer need the table.
 -- Use TRUNCATE TABLE if you want to clear all data but keep the table.
+
+
+![image](https://github.com/user-attachments/assets/4d68ca59-4f58-437a-90bb-b5f8bf32c9e3)
 
 
 WITH ordered_lat AS (
