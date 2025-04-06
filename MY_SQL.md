@@ -7,7 +7,10 @@ Some DDL Commands and Usage
 -- Use TRUNCATE TABLE if you want to clear all data but keep the table.
 
 
-![image](https://github.com/user-attachments/assets/4d68ca59-4f58-437a-90bb-b5f8bf32c9e3)
+![image](https://github.com/user-attachments/assets/4d68ca59-4f58-437a-90bb-b5f8bf32c9e3)  
+
+![image](https://github.com/user-attachments/assets/5a34b7cc-f70d-4ee0-b823-bbeddc9c764b)
+
 
 
 WITH ordered_lat AS (
