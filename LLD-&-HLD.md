@@ -6,7 +6,7 @@ Youtube Channel links:
 ![image](https://github.com/user-attachments/assets/c8c11310-91ef-4de1-bc50-c5c0201e6353)
 
 
-LLD Topics 🔥 🔥 :
+## LLD Topics 🔥 🔥 :
 
 ```
 S.O.L.I.D Principles
