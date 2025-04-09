@@ -1,6 +1,7 @@
 ## Important Repos:
 
 Python: https://github.com/codingforentrepreneurs 
+Python Oops : https://www.geekster.in/articles/oops-concepts-in-python/
 
 [Git diagram:](https://gitdiagram.com/vimlesh-verma16/IMDB_MOVIES)
 
