@@ -35,19 +35,21 @@ FROM STATION ;
 
 
 --------------------------------
-Query the Western Longitude (LONG_W) for the largest Northern Latitude (LAT_N) in STATION that is less than . Round your answer to decimal places.
 
+Query the Western Longitude (LONG_W) for the largest Northern Latitude (LAT_N) in STATION that is less than . Round your answer to decimal places.
+```
 SELECT ROUND(MAX(LONG_W),4)
 FROM STATION
 WHERE  LAT_N  = (SELECT MAX(LAT_N) 
                  FROM STATION 
                  WHERE LAT_N < 137.2345)
+```
 -----------------------------
 
-SELECT CONCAT('There are a total of ', COUNT(*), ' ', LOWER(occupation), 's.') AS result
-FROM OCCUPATIONS
-GROUP BY occupation
-ORDER BY result ASC;
+`SELECT CONCAT('There are a total of ', COUNT(*), ' ', LOWER(occupation), 's.') AS result`
+`FROM OCCUPATIONS`
+`GROUP BY occupation`
+`ORDER BY result ASC;`
 
 --------------------------------
 Write a query identifying the type of each record in the TRIANGLES table using its three side lengths. Output one of the following statements for each record in the table:
