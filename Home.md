@@ -7,6 +7,8 @@
 [Django](https://github.com/codingforentrepreneurs)  
 [Git diagram:](https://gitdiagram.com/vimlesh-verma16/IMDB_MOVIES)  
 
+[Algomaster.io Oops and LLD](https://algomaster.io/learn/lld) 
+
 ## Docker vs Virtual Machines
 
 ![image](https://github.com/user-attachments/assets/9a30650d-61ea-42e0-be29-d612751735a7)
