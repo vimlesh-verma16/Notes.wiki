@@ -1,17 +1,11 @@
 ## Important Repos:
 
-[DSA](https://github.com/vimlesh-verma16/prep/tree/master/0.DSA)
-[OOPS](https://github.com/vimlesh-verma16/prep/blob/master/1.Oops/oops.py)
-[LLD Practice](https://github.com/vimlesh-verma16/LLD)
-
-
-Python: https://github.com/codingforentrepreneurs  
-[Python Oops](https://www.geekster.in/articles/oops-concepts-in-python/)
-
-[Git diagram:](https://gitdiagram.com/vimlesh-verma16/IMDB_MOVIES)
-
-Job Apply: 
-https://app.flexiple.com/talent/jobs?specializationIds=%5B%2223%22%2C%223%22%2C%226%22%5D
+[DSA](https://github.com/vimlesh-verma16/prep/tree/master/0.DSA)  
+[OOPS](https://github.com/vimlesh-verma16/prep/blob/master/1.Oops/oops.py)    
+[Python Oops Articles](https://www.geekster.in/articles/oops-concepts-in-python/)    
+[LLD Practice](https://github.com/vimlesh-verma16/LLD)  
+[Django](https://github.com/codingforentrepreneurs)  
+[Git diagram:](https://gitdiagram.com/vimlesh-verma16/IMDB_MOVIES)  
 
 ## Docker vs Virtual Machines
 
