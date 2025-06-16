@@ -1,7 +1,12 @@
 ## Important Repos:
 
+[DSA](https://github.com/vimlesh-verma16/prep/tree/master/0.DSA)
+[OOPS](https://github.com/vimlesh-verma16/prep/blob/master/1.Oops/oops.py)
+[LLD Practice](https://github.com/vimlesh-verma16/LLD)
+
+
 Python: https://github.com/codingforentrepreneurs  
-Python Oops : https://www.geekster.in/articles/oops-concepts-in-python/
+[Python Oops](https://www.geekster.in/articles/oops-concepts-in-python/)
 
 [Git diagram:](https://gitdiagram.com/vimlesh-verma16/IMDB_MOVIES)
 
