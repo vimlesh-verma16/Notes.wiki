@@ -5,9 +5,9 @@
 [Git diagram:](https://gitdiagram.com/vimlesh-verma16/IMDB_MOVIES)      
 
 ## System Design  
-[Solid Principles with pictures](https://medium.com/backticks-tildes/the-s-o-l-i-d-principles-in-pictures-b34ce2f1e898)
-[Solid Principle Code](https://blog.algomaster.io/p/solid-principles-explained-with-code)
-[UML Class diagram](https://blog.algomaster.io/p/uml-class-diagram-explained-with-examples)  
+[Solid Principles with pictures](https://medium.com/backticks-tildes/the-s-o-l-i-d-principles-in-pictures-b34ce2f1e898)  
+[Solid Principle Code](https://blog.algomaster.io/p/solid-principles-explained-with-code)  
+[UML Class diagram](https://blog.algomaster.io/p/uml-class-diagram-explained-with-examples)    
 [Algomaster.io Oops and LLD](https://algomaster.io/learn/lld)  
 [OOPS](https://github.com/vimlesh-verma16/prep/blob/master/1.Oops/oops.py)      
 [Python Oops Articles](https://www.geekster.in/articles/oops-concepts-in-python/)     
