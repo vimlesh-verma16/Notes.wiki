@@ -13,6 +13,9 @@
 [Python Oops Articles](https://www.geekster.in/articles/oops-concepts-in-python/)     
 [LLD Practice](https://github.com/vimlesh-verma16/LLD)   
 
+
+[Advance system design by educative.io](https://github.com/tssovi/grokking-the-object-oriented-design-interview/tree/master)  
+
 ## Design pattern 
 ![image](https://github.com/user-attachments/assets/6b7af8d2-3b21-40dc-995a-6672358aa492)
 
