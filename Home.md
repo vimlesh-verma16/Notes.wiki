@@ -5,7 +5,7 @@
 [Git diagram:](https://gitdiagram.com/vimlesh-verma16/IMDB_MOVIES)      
 
 ## System Design 
-[Byte Byte go website](https://bytebytego.com/)  
+[Byte Byte go website](https://bytebytego.com/guides/database-and-storage/)  
 [Solid Principles with pictures](https://medium.com/backticks-tildes/the-s-o-l-i-d-principles-in-pictures-b34ce2f1e898)  
 [Solid Principle Code](https://blog.algomaster.io/p/solid-principles-explained-with-code)  
 [UML Class diagram](https://blog.algomaster.io/p/uml-class-diagram-explained-with-examples)    
