@@ -15,9 +15,10 @@
 [Algomaster.io Oops and LLD](https://algomaster.io/learn/lld)  
 
 HLD     
-[Alex xu HLD](https://github.com/vimlesh-verma16/Alex-xu-system-design)      
-[Donne martin HLD](https://github.com/vimlesh-verma16/donne-martins-system-design)   
-[HLD Chater by chaper each topic](https://github.com/karanpratapsingh/system-design?tab=readme-ov-file#availability)  
+    
+[1. Donne martin HLD](https://github.com/vimlesh-verma16/donne-martins-system-design)   
+[2. HLD Chater by chaper each topic](https://github.com/karanpratapsingh/system-design?tab=readme-ov-file#availability)  
+[3. Some extra articles on Alex xu HLD](https://github.com/vimlesh-verma16/Alex-xu-system-design)  
     
 LLD   
 [LLD code practice algomaster.io](https://github.com/vimlesh-verma16/LLD)   
