@@ -6,13 +6,12 @@
 
 ## System Design 
 [Byte Byte go website](https://bytebytego.com/guides/database-and-storage/)  
-[Solid Principles with pictures](https://medium.com/backticks-tildes/the-s-o-l-i-d-principles-in-pictures-b34ce2f1e898)  
-[Solid Principle Code](https://blog.algomaster.io/p/solid-principles-explained-with-code)  
+[Solid Principles with pictures](https://medium.com/backticks-tildes/the-s-o-l-i-d-principles-in-pictures-b34ce2f1e898) --- [Solid Principle Code](https://blog.algomaster.io/p/solid-principles-explained-with-code)  
 [UML Class diagram](https://blog.algomaster.io/p/uml-class-diagram-explained-with-examples)    
 [Algomaster.io Oops and LLD](https://algomaster.io/learn/lld)  
 [OOPS](https://github.com/vimlesh-verma16/prep/blob/master/1.Oops/oops.py)      
 [Python Oops Articles](https://www.geekster.in/articles/oops-concepts-in-python/)     
-[LLD Practice](https://github.com/vimlesh-verma16/LLD)   
+[LLD code practice algomaster.io](https://github.com/vimlesh-verma16/LLD)   
 
 
 [Advance system design by educative.io](https://github.com/tssovi/grokking-the-object-oriented-design-interview/tree/master)  
