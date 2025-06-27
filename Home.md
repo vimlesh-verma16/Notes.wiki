@@ -16,7 +16,8 @@
 
 HLD     
 [Alex xu HLD](https://github.com/vimlesh-verma16/Alex-xu-system-design)      
-[Donne martin HLD](https://github.com/vimlesh-verma16/donne-martins-system-design)  
+[Donne martin HLD](https://github.com/vimlesh-verma16/donne-martins-system-design)   
+[HLD Chater by chaper each topic](https://github.com/karanpratapsingh/system-design?tab=readme-ov-file#availability)  
     
 LLD   
 [LLD code practice algomaster.io](https://github.com/vimlesh-verma16/LLD)   
