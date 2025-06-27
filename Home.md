@@ -14,11 +14,11 @@
 [UML Class diagram](https://blog.algomaster.io/p/uml-class-diagram-explained-with-examples)     
 [Algomaster.io Oops and LLD](https://algomaster.io/learn/lld)  
 
-HLD
+HLD     
 [Alex xu HLD](https://github.com/vimlesh-verma16/Alex-xu-system-design)      
 [Donne martin HLD](https://github.com/vimlesh-verma16/donne-martins-system-design)  
     
-LLD
+LLD   
 [LLD code practice algomaster.io](https://github.com/vimlesh-verma16/LLD)   
 [LLD educative.io](https://github.com/tssovi/grokking-the-object-oriented-design-interview/tree/master)  
 
