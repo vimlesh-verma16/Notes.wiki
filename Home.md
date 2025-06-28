@@ -19,7 +19,8 @@ HLD
 [1. Donne martin HLD](https://github.com/vimlesh-verma16/donne-martins-system-design)   
 [2. HLD Chater by chaper each topic](https://github.com/karanpratapsingh/system-design?tab=readme-ov-file#availability)  
 [3. Some extra articles on Alex xu HLD](https://github.com/vimlesh-verma16/Alex-xu-system-design)  
-    
+[4. gfg](https://www.geeksforgeeks.org/system-design/system-design-tutorial/)     
+
 LLD   
 [LLD code practice algomaster.io](https://github.com/vimlesh-verma16/LLD)   
 [LLD educative.io](https://github.com/tssovi/grokking-the-object-oriented-design-interview/tree/master)  
