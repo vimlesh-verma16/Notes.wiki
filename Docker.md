@@ -4,6 +4,8 @@ docker-compose up -d: this is used to run all the container in docker-compose fi
 
 docker stop beautiful_montalcini:
 docker restart beautiful_montalcini:
+docker run -d --name observability-stack-grafana-1 -p 3000:3000 grafana/grafana:latest
+
 Docker ps: Check all the running containers  
 docker-compose logs loki: check the logs of container  
 docker-compose restart otel-collector:  it is used to start the container again  
