@@ -1,9 +1,10 @@
 Docker in one video: https://www.youtube.com/watch?v=9bSbNNH4Nqw
-
+```
 docker-compose up -d: this is used to run all the container in docker-compose file and mount storage and -d is used to run in detach mode so that logs dont appear in terminal.  
 Docker ps: Check all the running containers  
 docker-compose logs loki: check the logs of container  
 docker-compose restart otel-collector:  it is used to start the container again  
+```
 
 Notes: 
 ![alt text](image-1.png)
