@@ -1,5 +1,16 @@
 Git Notes
 
+
+### Git commit messages 
+```
+feat: → for new features
+fix: → for bug fixes
+chore: → for maintenance / setup / tooling
+refactor: → for code improvements (not fixing bugs or adding features)
+docs: → for documentation
+test: → for adding or fixing tests
+```
+
 ### Git command for setting up directory 
 ```
 git init
