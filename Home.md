@@ -4,7 +4,8 @@
 [Django](https://github.com/codingforentrepreneurs)    
 [Git diagram:](https://gitdiagram.com/vimlesh-verma16/IMDB_MOVIES)   
 [OOPS](https://github.com/vimlesh-verma16/prep/blob/master/1.Oops/oops.py)        
-[Python Oops Articles](https://www.geekster.in/articles/oops-concepts-in-python/)       
+[Python Oops Articles](https://www.geekster.in/articles/oops-concepts-in-python/)     
+[System design interview ready](https://github.com/InterviewReady/system-design-resources)  
 
 ## System Design(HLD + LLD)
 
